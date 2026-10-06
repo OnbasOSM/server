@@ -1,0 +1,36 @@
+{
+  "name": "onbas-api-rodalies",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "API REST para consultar horarios en tiempo real de Rodalies Barcelona",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
+    "init-db": "ts-node src/scripts/importGtfs.ts"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "gtfs-realtime-bindings": "^1.1.1",
+    "ioredis": "^5.3.2",
+    "pg": "^8.11.5",
+    "unzipper": "^0.10.14"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.30",
+    "@types/pg": "^8.11.4",
+    "@types/unzipper": "^0.10.9",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.3"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
