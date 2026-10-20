@@ -4,6 +4,8 @@ import cron from 'node-cron';
 import { GtfsStaticService } from './services/gtfsStaticService.js';
 import { GtfsRealtimeService } from './services/gtfsRealtimeService.js';
 import { apiRouter } from './routes/apiRoutes.js';
+import { apiReference } from '@scalar/express-api-reference';
+import { openApiDocument } from './docs/openapi.js';
 
 dotenv.config();
 
@@ -11,6 +13,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+app.get('/openapi.json', (_req, res) => {
+  res.json(openApiDocument);
+});
+app.get('/docs', apiReference({ url: '/openapi.json', pageTitle: 'Onbas API Rodalies' }));
 
 app.use('/api', apiRouter);
 app.get('/health', (req, res, next) => {

@@ -1,15 +1,5 @@
 # onbas-api-rodalies
 
-To install dependencies:
+REST API with real-time and scheduled departures for Rodalies de Catalunya (Barcelona), built on GTFS and GTFS-Realtime feeds. Interactive API docs are served with [Scalar](https://scalar.com) at `/docs`.
 
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.4.2. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+**Documentation:** [English (UK)](docs/en-GB/README.md) · [English (US)](docs/en-US/README.md) · [Español](docs/es-ES/README.md) · [Català](docs/ca-ES/README.md)
