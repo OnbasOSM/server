@@ -47,3 +47,9 @@ CREATE TABLE IF NOT EXISTS stop_times (
 CREATE INDEX IF NOT EXISTS idx_stop_times_stop_id ON stop_times(stop_id);
 CREATE INDEX IF NOT EXISTS idx_stop_times_departure ON stop_times(departure_time);
 CREATE INDEX IF NOT EXISTS idx_trips_service_id ON trips(service_id);
+
+CREATE TABLE IF NOT EXISTS gtfs_metadata (
+    key VARCHAR(50) PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

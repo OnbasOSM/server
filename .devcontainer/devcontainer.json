@@ -1,0 +1,11 @@
+{
+  "name": "Dev Container",
+  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash && sudo cp ~/.bun/bin/bun /usr/local/bin/",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oven.bun"
+      ]
+    }
+  }
+}

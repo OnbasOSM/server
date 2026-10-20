@@ -5,8 +5,9 @@ services:
     restart: always
     environment:
       POSTGRES_DB: rodalies_db
-      POSTGRES_USER: rodalies_user
-      POSTGRES_PASSWORD: rodalies_password
+      POSTGRES_USER: onbas_admin
+      POSTGRES_PASSWORD: onbas_password
+      TZ: Europe/Madrid
     ports:
       - "5432:5432"
     volumes:
