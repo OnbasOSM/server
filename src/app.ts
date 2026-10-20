@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import cron from 'node-cron';
 import { GtfsStaticService } from './services/gtfsStaticService.js';
 import { GtfsRealtimeService } from './services/gtfsRealtimeService.js';
-import { departuresRouter } from './routes/departuresRoutes.js';
+import { apiRouter } from './routes/apiRoutes.js';
 
 dotenv.config();
 
@@ -12,11 +12,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Endpoints API REST
-app.use('/api', departuresRouter);
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date() });
+app.use('/api', apiRouter);
+app.get('/health', (req, res, next) => {
+  req.url = '/api/health';
+  apiRouter(req, res, next);
 });
 
 app.listen(PORT, async () => {

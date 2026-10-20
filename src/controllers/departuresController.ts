@@ -7,7 +7,7 @@ function getMadridTimeComponents(date: Date = new Date()) {
 
   const todayStr = new Intl.DateTimeFormat('sv-SE', { timeZone }).format(date);
 
-  const currentTimeStr = new Intl.DateTimeFormat('es-ES', {
+  const currentTimeStr = new Intl.DateTimeFormat('en-US', {
     timeZone,
     hour: '2-digit',
     minute: '2-digit',
@@ -15,9 +15,12 @@ function getMadridTimeComponents(date: Date = new Date()) {
     hour12: false
   }).format(date);
 
+  const [h, m] = currentTimeStr.split(':');
+  const currentMinuteStr = `${h}:${m}:00`;
+
   const dayOfWeek = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long' }).format(date).toLowerCase();
 
-  return { todayStr, currentTimeStr, dayOfWeek };
+  return { todayStr, currentTimeStr, currentMinuteStr, dayOfWeek };
 }
 
 export class DeparturesController {
@@ -27,11 +30,11 @@ export class DeparturesController {
       const { station, limit = '20' } = req.query;
 
       if (!station || typeof station !== 'string') {
-        return res.status(400).json({ error: 'El parámetro query "station" (stop_id o nombre) es requerido.' });
+        return res.status(400).json({ error: "Query parameter 'station' (stop_id or name) is required." });
       }
 
       const now = new Date();
-      const { todayStr, currentTimeStr, dayOfWeek } = getMadridTimeComponents(now);
+      const { todayStr, currentTimeStr, currentMinuteStr, dayOfWeek } = getMadridTimeComponents(now);
       const formattedLocalTime = `${todayStr}T${currentTimeStr}`;
 
       const sqlQuery = `
@@ -89,7 +92,7 @@ export class DeparturesController {
         station,
         `%${station}%`,
         `%${station}%`,
-        currentTimeStr,
+        currentMinuteStr,
         limitNum
       ];
 
@@ -143,7 +146,7 @@ export class DeparturesController {
           return {
             trip_id: tripId,
             line: row.line || 'Rodalies',
-            destination: row.destination || 'Desconocido',
+            destination: row.destination || 'Unknown',
             scheduled_departure: scheduledDeparture,
             estimated_departure: estimatedDeparture,
             delay_seconds: delaySeconds,
@@ -161,8 +164,8 @@ export class DeparturesController {
       });
 
     } catch (error) {
-      console.error('❌ Error consultando salidas:', error);
-      return res.status(500).json({ error: 'Error interno al consultar las salidas de la estación.' });
+      console.error('Error fetching station departures:', error);
+      return res.status(500).json({ error: 'Internal server error while fetching station departures.' });
     }
   }
 }
