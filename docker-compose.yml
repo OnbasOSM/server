@@ -1,18 +1,25 @@
+version: '3.8'
+
 services:
   postgres:
     image: postgres:16-alpine
     container_name: onbas_rodalies_postgres
     restart: always
     environment:
-      POSTGRES_DB: rodalies_db
-      POSTGRES_USER: onbas_admin
-      POSTGRES_PASSWORD: onbas_password
+      POSTGRES_DB: ${DB_NAME:-rodalies_db}
+      POSTGRES_USER: ${DB_USER:-onbas_admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-onbas_password}
       TZ: Europe/Madrid
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-onbas_admin} -d ${DB_NAME:-rodalies_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7-alpine
@@ -22,6 +29,37 @@ services:
       - "6379:6379"
     volumes:
       - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: onbas_rodalies_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-onbas_admin}
+      DB_PASSWORD: ${DB_PASSWORD:-onbas_password}
+      DB_NAME: ${DB_NAME:-rodalies_db}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RENFE_GTFS_STATIC_URL: ${RENFE_GTFS_STATIC_URL:-https://data.renfe.com/dataset/ff2f116a-c215-467f-94d3-05952e428213/resource/c4a9388f-1a94-436f-870d-f286b24d77cb/download/gtfs.zip}
+      RENFE_GTFS_RT_URL: ${RENFE_GTFS_RT_URL:-https://data.renfe.com/gtfs-rt/trip-updates.pb}
+      TZ: Europe/Madrid
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 volumes:
   pgdata:
