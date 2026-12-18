@@ -10,7 +10,6 @@
     "start": "node dist/app.js",
     "verify-data": "bun src/scripts/verifyData.ts",
     "dev": "bun --watch src/app.ts",
-    "init-db": "bun src/scripts/importGtfs.ts",
     "sync-static": "bun src/scripts/syncStatic.ts"
   },
   "dependencies": {
