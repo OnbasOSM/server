@@ -21,7 +21,7 @@
     "csv-parser": "^3.0.0",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "gtfs-realtime-bindings": "^2.2.0",
+    "gtfs-realtime-bindings": "^3.0.0",
     "ioredis": "^5.3.2",
     "node-cron": "^4.6.0",
     "pg": "^8.11.5",
