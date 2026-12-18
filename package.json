@@ -1,6 +1,6 @@
 {
-  "name": "onbas server",
-  "module": "index.ts",
+  "name": "onbas-server",
+  "module": "src/app.ts",
   "type": "module",
   "private": true,
   "version": "1.0.0",
