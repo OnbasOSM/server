@@ -21,7 +21,7 @@
     "axios": "^1.6.8",
     "csv-parser": "^3.0.0",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2",
+    "express": "^5.3.0",
     "gtfs-realtime-bindings": "^2.2.0",
     "ioredis": "^5.3.2",
     "node-cron": "^4.6.0",
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@types/adm-zip": "^0.6.0",
-    "@types/express": "^4.17.21",
+    "@types/express": "^5.0.6",
     "@types/node": "^20.11.30",
     "@types/pg": "^8.11.4",
     "@types/unzipper": "^0.10.9",
