@@ -1,10 +1,9 @@
 {
-  "name": "onbas-api-rodalies",
+  "name": "onbas server",
   "module": "index.ts",
   "type": "module",
   "private": true,
   "version": "1.0.0",
-  "description": "API REST para consultar horarios en tiempo real de Rodalies Barcelona",
   "main": "dist/app.js",
   "scripts": {
     "build": "tsc",
